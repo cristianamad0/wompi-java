@@ -75,6 +75,46 @@ WompiClient cliente = new WompiClient(WompiEnvironment.fromKey(System.getenv("WO
 Optional<WompiTransaction> tx = cliente.getTransaction(idTransaccion);
 ```
 
+## Spring Boot
+
+Con el starter, la configuración y el webhook quedan listos con propiedades:
+
+```xml
+<dependency>
+  <groupId>io.github.cristianamad0</groupId>
+  <artifactId>wompi-spring-boot-starter</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+```properties
+wompi.public-key=${WOMPI_PUBLIC_KEY}
+wompi.integrity-secret=${WOMPI_INTEGRITY_SECRET}
+wompi.events-secret=${WOMPI_EVENTS_SECRET}
+wompi.webhook.enabled=true            # expone POST /webhooks/wompi
+# wompi.webhook.path=/pagos/wompi     # opcional
+# wompi.environment=SANDBOX           # opcional; si no, se toma del prefijo de la llave
+```
+
+```java
+@Service
+class Pagos {
+  private final WompiCheckoutFactory checkouts;   // se inyecta solo
+
+  URI pagar(Pedido p) {
+    return checkouts.newCheckout().reference(p.id()).amountInCents(p.totalEnCentavos()).build().uri();
+  }
+
+  @EventListener                                   // solo llegan eventos verificados
+  void alPagar(WompiEvent evento) {
+    evento.transaction().filter(WompiTransaction::isApproved)
+        .ifPresent(tx -> marcarPagado(tx.reference(), tx.amountInCents()));
+  }
+}
+```
+
+El endpoint responde 200 cuando el evento queda procesado y 400 cuando no es confiable. Si tu listener lanza una excepción, Wompi reintenta. Los beans (`WompiCheckoutFactory`, `WompiEventVerifier`, `WompiClient`) se crean solo si están sus propiedades, y puedes reemplazar cualquiera con el tuyo.
+
 ## Buenas prácticas
 
 - Calcula las firmas **solo en el servidor**.
@@ -88,7 +128,9 @@ Basada en la integración con Wompi que escribió **Cristian Santiago Silva Muñ
 
 ## Contribuir
 
-Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: links de pago (`/payment_links`), consulta de transacciones por referencia con llave privada, eventos de Nequi, adaptador para Spring Boot.
+Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: links de pago (`/payment_links`), consulta de transacciones por referencia con llave privada, eventos de Nequi, soporte para Spring WebFlux.
+
+El repositorio tiene dos módulos: `core` (artifact `wompi-java`, sin dependencias) y `spring-boot-starter` (artifact `wompi-spring-boot-starter`).
 
 Para reportar un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
