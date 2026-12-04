@@ -12,6 +12,12 @@
 - `WompiEnvironment.SANDBOX` / `PRODUCTION`, `apiBaseUrl()`, `fromKey("pub_test_...")`.
 - `WompiSignatures.integrity(reference, amountInCents, currency[, Instant expiration], secret)`: SHA-256 of reference + amount + currency [+ expiration formatted `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`] + secret; `eventChecksum(joinedValues, timestamp, eventsSecret)`; `matches(expected, received)` constant time, case-insensitive.
 
+## Spring Boot starter (`io.github.cristianamad0:wompi-spring-boot-starter:0.1.0`)
+
+- Properties: `wompi.public-key`, `wompi.integrity-secret`, `wompi.events-secret`, `wompi.environment` (optional, else from key prefix), `wompi.webhook.enabled` (default false), `wompi.webhook.path` (default `/webhooks/wompi`).
+- Beans (each only if its properties are set; user beans win): `WompiCheckoutFactory.newCheckout()` → pre-keyed `WompiCheckout.Builder`; `WompiEventVerifier`; `WompiClient`.
+- Webhook (servlet apps, `wompi.webhook.enabled=true`): `POST` path verifies and publishes `WompiEvent`; consume with `@EventListener void on(WompiEvent e)`. 200 if processed, 400 if not trusted; a listener exception makes Wompi retry.
+
 ## Webhook pattern
 
 Verify, check reference and amount against your order, make it idempotent (events can repeat), always answer HTTP 200 (Wompi retries otherwise).
