@@ -1,0 +1,22 @@
+# wompi-java
+
+> Unofficial Java 17+ tools for Wompi Colombia payments, no dependencies (works with any framework). Maven: `io.github.cristianamad0:wompi-java:0.1.0`. Package `io.github.cristianamad0.wompi`. Compute signatures only on the server; never expose secrets.
+
+## API
+
+- `WompiCheckout.builder(publicKey, integritySecret)`: `.reference(String)` (required, unique), `.amountInCents(long)` (required, > 0), `.currency("COP")` (default), `.expirationTime(Instant)` (signed), `.redirectUrl`, `.customerEmail`, `.customerFullName`, `.customerPhoneNumber(prefix, number)`, `.customerLegalId(type, number)`, `.vatInCents`, `.consumptionTaxInCents`, `.parameter(name, value)` for other documented params (signed ones are rejected) → `.build()` → `uri()`, `integritySignature()`, `parameters()`.
+- `WompiEventVerifier(eventsSecret)`: `verify(String rawBody[, String xEventChecksumHeader])` → `WompiEvent` or throws `InvalidEventException`; `isValid(body, header)`. Pass the raw request body as a String. Header checksum wins when present.
+- `WompiEvent`: `type()`, `isTransactionUpdate()` (`transaction.updated`), `environment()`, `timestamp()`, `sentAt()`, `data()` (nested maps), `transaction()` → `Optional<WompiTransaction>`.
+- `WompiTransaction`: `id`, `reference`, `status` (`TransactionStatus`: PENDING, APPROVED, DECLINED, VOIDED, ERROR, UNKNOWN; `isFinal()`), `rawStatus`, `amountInCents`, `currency`, `paymentMethodType`, `statusMessage`, `isApproved()`.
+- `WompiClient(WompiEnvironment)` or `WompiClient(URI base, HttpClient, Duration timeout)`: `getTransaction(id)` → `Optional<WompiTransaction>` (404 → empty; other errors → `WompiApiException` with `statusCode()`, `responseBody()`).
+- `WompiEnvironment.SANDBOX` / `PRODUCTION`, `apiBaseUrl()`, `fromKey("pub_test_...")`.
+- `WompiSignatures.integrity(reference, amountInCents, currency[, Instant expiration], secret)`: SHA-256 of reference + amount + currency [+ expiration formatted `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`] + secret; `eventChecksum(joinedValues, timestamp, eventsSecret)`; `matches(expected, received)` constant time, case-insensitive.
+
+## Webhook pattern
+
+Verify, check reference and amount against your order, make it idempotent (events can repeat), always answer HTTP 200 (Wompi retries otherwise).
+
+## Docs
+
+- [README](https://github.com/cristianamad0/wompi-java/blob/main/README.md)
+- [Wompi official docs](https://docs.wompi.co)
