@@ -5,14 +5,19 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>io.github.cristianamad0</groupId>
-  <artifactId>wompi-java</artifactId>
+  <artifactId>wompi-java-parent</artifactId>
   <version>0.1.0</version>
-  <packaging>jar</packaging>
+  <packaging>pom</packaging>
 
-  <name>wompi-java</name>
-  <description>Unofficial Java tools for Wompi Colombia: signed checkout links, webhook event verification and transaction lookup. No dependencies.</description>
+  <name>wompi-java-parent</name>
+  <description>Unofficial Java tools for Wompi Colombia: the core library and a Spring Boot starter.</description>
   <url>https://github.com/cristianamad0/wompi-java</url>
   <inceptionYear>2026</inceptionYear>
+
+  <modules>
+    <module>core</module>
+    <module>spring-boot-starter</module>
+  </modules>
 
   <licenses>
     <license>
@@ -52,6 +57,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <junit.version>5.11.4</junit.version>
+    <spring-boot.version>3.5.0</spring-boot.version>
+    <!-- Each module sets its own Automatic-Module-Name. -->
+    <module.name>io.github.cristianamad0.wompi.parent</module.name>
     <!-- false: the release workflow uploads and validates; you press "Publish" on central.sonatype.com. -->
     <central.autoPublish>false</central.autoPublish>
   </properties>
@@ -65,16 +73,20 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.github.cristianamad0</groupId>
+        <artifactId>wompi-java</artifactId>
+        <version>${project.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
-
-  <dependencies>
-    <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter</artifactId>
-      <scope>test</scope>
-    </dependency>
-  </dependencies>
 
   <build>
     <plugins>
@@ -100,7 +112,7 @@
         <configuration>
           <archive>
             <manifestEntries>
-              <Automatic-Module-Name>io.github.cristianamad0.wompi</Automatic-Module-Name>
+              <Automatic-Module-Name>${module.name}</Automatic-Module-Name>
             </manifestEntries>
           </archive>
         </configuration>
