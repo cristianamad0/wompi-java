@@ -92,6 +92,18 @@ class WompiEventVerifierTest {
   }
 
   @Test
+  void errorMessagesDoNotRepeatLineBreaksOrLongTextFromTheBody() {
+    String forged =
+        event("APPROVED", CHECKSUM)
+            .replace("\"transaction.id\"", "\"x\\nWARN fake log line" + "y".repeat(300) + "\"");
+    InvalidEventException e =
+        assertThrows(InvalidEventException.class, () -> verifier.verify(forged));
+    assertFalse(e.getMessage().contains("\n"));
+    assertTrue(e.getMessage().startsWith("Signed property not found: x?WARN fake log line"));
+    assertTrue(e.getMessage().length() < 160);
+  }
+
+  @Test
   void signsBooleanAndDecimalValuesAsWritten() {
     // SHA-256 of "true12.501530291411test_events_abc" (Python).
     String body =

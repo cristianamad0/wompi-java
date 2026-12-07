@@ -29,6 +29,9 @@ import java.util.Objects;
  */
 public final class WompiEventVerifier {
 
+  /** Longest piece of the request body repeated in an error message. */
+  private static final int MAX_ECHO = 100;
+
   private final String eventsSecret;
 
   /**
@@ -147,18 +150,28 @@ public final class WompiEventVerifier {
     Object current = data;
     for (String part : path.split("\\.", -1)) {
       if (!(current instanceof Map)) {
-        throw new InvalidEventException("Signed property not found: " + path);
+        throw new InvalidEventException("Signed property not found: " + printable(path));
       }
       Map<?, ?> map = (Map<?, ?>) current;
       if (!map.containsKey(part)) {
-        throw new InvalidEventException("Signed property not found: " + path);
+        throw new InvalidEventException("Signed property not found: " + printable(path));
       }
       current = map.get(part);
     }
     if (current == null || current instanceof Map || current instanceof List) {
-      throw new InvalidEventException("Signed property is not a simple value: " + path);
+      throw new InvalidEventException("Signed property is not a simple value: " + printable(path));
     }
     return current;
+  }
+
+  /**
+   * Makes text that came from the request body safe to put in an exception message, which callers
+   * often log: control characters such as line breaks become "?", so a crafted event cannot forge
+   * log lines, and long text is cut.
+   */
+  private static String printable(String text) {
+    String clean = text.replaceAll("\\p{Cntrl}", "?");
+    return clean.length() > MAX_ECHO ? clean.substring(0, MAX_ECHO) + "..." : clean;
   }
 
   private static String asString(Object value) {
