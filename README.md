@@ -17,11 +17,11 @@ Herramientas para integrar pagos de **Wompi Colombia** desde Java 17+, **sin dep
 <dependency>
   <groupId>io.github.cristianamad0</groupId>
   <artifactId>wompi-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
-Gradle: `implementation("io.github.cristianamad0:wompi-java:0.1.0")`
+Gradle: `implementation("io.github.cristianamad0:wompi-java:0.1.1")`
 
 ## Uso
 
@@ -83,7 +83,7 @@ Con el starter, la configuración y el webhook quedan listos con propiedades:
 <dependency>
   <groupId>io.github.cristianamad0</groupId>
   <artifactId>wompi-spring-boot-starter</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
