@@ -1,6 +1,6 @@
 # Changelog
 
-## Sin publicar
+## 0.1.1
 
 - `WompiEventVerifier`: los mensajes de error ya no repiten saltos de línea ni texto largo del cuerpo del evento, para que un evento falso no pueda escribir líneas inventadas en los logs (el webhook del starter registra esos mensajes).
 
