@@ -126,6 +126,12 @@ El endpoint responde 200 cuando el evento queda procesado y 400 cuando no es con
 
 Basada en la integración con Wompi que escribió **Cristian Santiago Silva Muñoz** para un sistema de reservas, reescrita como librería genérica por Cristian Amado.
 
+## Seguridad
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/wompi-java/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/wompi-java)
+
+Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
 ## Contribuir
 
 Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: links de pago (`/payment_links`), consulta de transacciones por referencia con llave privada, eventos de Nequi, soporte para Spring WebFlux.
