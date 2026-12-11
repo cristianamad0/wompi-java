@@ -1,5 +1,9 @@
 # Changelog
 
+## Sin publicar
+
+- README completo en inglés ([README.en.md](README.en.md)), enlazado desde el README en español.
+
 ## 0.1.1
 
 - `WompiEventVerifier`: los mensajes de error ya no repiten saltos de línea ni texto largo del cuerpo del evento, para que un evento falso no pueda escribir líneas inventadas en los logs (el webhook del starter registra esos mensajes).
