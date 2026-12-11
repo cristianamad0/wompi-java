@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml) [![Maven Central: wompi-java](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-java?label=wompi-java)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-java) [![Maven Central: wompi-spring-boot-starter](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-spring-boot-starter?label=wompi-spring-boot-starter)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-spring-boot-starter) [![Javadoc: wompi-java](https://www.javadoc.io/badge/io.github.cristianamad0/wompi-java.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/wompi-java)
 
+Español · [English](README.en.md)
+
 Herramientas para integrar pagos de **Wompi Colombia** desde Java 17+, **sin dependencias** (ni Spring, ni Jackson, ni OkHttp): funciona igual en Spring Boot 3 o 4, Quarkus, Micronaut o Java puro.
 
 - **Links de Web Checkout firmados** con la firma de integridad (incluida la variante con fecha de expiración).
@@ -148,4 +150,4 @@ Para reportar un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
 ## English
 
-Unofficial, dependency-free Java 17+ tools for Wompi Colombia: signed Web Checkout links (integrity signature, with optional expiration), webhook event verification (SHA-256 checksum) and transaction lookup with the JDK HTTP client. Not affiliated with Wompi.
+Unofficial, dependency-free Java 17+ tools for Wompi Colombia: signed Web Checkout links (integrity signature, with optional expiration), webhook event verification (SHA-256 checksum) and transaction lookup with the JDK HTTP client. Not affiliated with Wompi. Full documentation in English: [README.en.md](README.en.md).
