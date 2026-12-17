@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- El starter se compila y se prueba contra Spring Boot 3.5.16 (antes 3.5.0), que trae las correcciones de seguridad publicadas desde entonces. Si tu aplicación usa el parent o el BOM de Spring Boot, sigue con la versión que declara.
 - README completo en inglés ([README.en.md](README.en.md)), enlazado desde el README en español.
 
 ## 0.1.1
