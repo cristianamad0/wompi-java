@@ -1,6 +1,6 @@
 # wompi-java
 
-[![CI](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml) [![Maven Central: wompi-java](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-java?label=wompi-java)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-java) [![Maven Central: wompi-spring-boot-starter](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-spring-boot-starter?label=wompi-spring-boot-starter)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-spring-boot-starter) [![Javadoc: wompi-java](https://www.javadoc.io/badge/io.github.cristianamad0/wompi-java.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/wompi-java)
+[![CI](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/wompi-java/actions/workflows/ci.yml) [![Maven Central: wompi-java](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-java?label=wompi-java)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-java) [![Maven Central: wompi-spring-boot-starter](https://img.shields.io/maven-central/v/io.github.cristianamad0/wompi-spring-boot-starter?label=wompi-spring-boot-starter)](https://central.sonatype.com/artifact/io.github.cristianamad0/wompi-spring-boot-starter) [![Javadoc: wompi-java](https://www.javadoc.io/badge/io.github.cristianamad0/wompi-java.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/wompi-java) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18327/badge)](https://www.bestpractices.dev/projects/18327)
 
 Español · [English](README.en.md)
 
@@ -133,6 +133,8 @@ Basada en la integración con Wompi que escribió **Cristian Santiago Silva Muñ
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/wompi-java/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/wompi-java)
 
 Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
+Además, [CodeQL](https://codeql.github.com) revisa el código y los workflows en cada pull request, las acciones están fijadas por SHA y [SECURITY.md](SECURITY.md) explica cómo reportar una vulnerabilidad.
 
 ## Contribuir
 
