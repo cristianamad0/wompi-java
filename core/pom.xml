@@ -19,6 +19,9 @@
 
   <properties>
     <module.name>io.github.cristianamad0.wompi</module.name>
+    <!-- Piso de cobertura de este módulo (ver el pom padre). -->
+    <cobertura.lineas>0.89</cobertura.lineas>
+    <cobertura.ramas>0.84</cobertura.ramas>
   </properties>
 
   <dependencies>
