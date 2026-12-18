@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Pruebas de propiedades con miles de casos al azar y semilla fija, piso de cobertura que hace fallar el build si baja, y una tabla de promesas y cómo se comprueban en el README. No cambia el código publicado.
 - El starter se compila y se prueba contra Spring Boot 3.5.16 (antes 3.5.0), que trae las correcciones de seguridad publicadas desde entonces. Si tu aplicación usa el parent o el BOM de Spring Boot, sigue con la versión que declara.
 - README completo en inglés ([README.en.md](README.en.md)), enlazado desde el README en español.
 

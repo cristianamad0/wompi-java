@@ -128,6 +128,17 @@ The endpoint answers 200 when the event is processed and 400 when it cannot be t
 
 Based on the Wompi integration that **Cristian Santiago Silva Muñoz** wrote for a booking system, rewritten as a general-purpose library by Cristian Amado.
 
+## What is tested
+
+Only what a test or the build checks:
+
+- A correctly signed event is accepted; changing the status, the amount, the timestamp, one character of the checksum or the secret makes it fail (`PropiedadesTest`, 5,000 random events, checksum computed separately in the test).
+- The integrity signature is the SHA-256 of reference, amount, currency and secret, as documented by Wompi (5,000 random cases).
+- A damaged or made-up body never breaks verification: `isValid` only answers true or false and `verify` only throws `InvalidEventException` (20,000 bodies: random text, valid events with random edits, and JSON nested up to 5,000 levels).
+- CI builds and runs every test on Java 17 and 21, and JaCoCo fails the build if line or branch coverage of `core` or `spring-boot-starter` drops below the floor set in its `pom.xml`.
+
+Not covered: CI never calls the real Wompi API; transaction lookups are tested against a local server that imitates it.
+
 ## Security
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/wompi-java/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/wompi-java)
