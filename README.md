@@ -128,6 +128,22 @@ El endpoint responde 200 cuando el evento queda procesado y 400 cuando no es con
 
 Basada en la integración con Wompi que escribió **Cristian Santiago Silva Muñoz** para un sistema de reservas, reescrita como librería genérica por Cristian Amado.
 
+## Promesas y cómo se comprueban
+
+Solo aparece aquí lo que una prueba o el build revisa. Las pruebas de propiedades generan miles de casos al azar con una semilla fija, así que si una falla, el mensaje trae el caso y se repite igual.
+
+| Promesa | Cómo se comprueba |
+| --- | --- |
+| Un evento bien firmado se acepta; cambiar el estado, el monto, la marca de tiempo, un carácter del checksum o el secreto hace que se rechace | `PropiedadesTest`, en 5.000 eventos al azar, con el checksum calculado aparte en la prueba. |
+| La firma de integridad es el SHA-256 de referencia, monto, moneda y secreto, como lo documenta Wompi | `PropiedadesTest` la calcula aparte en 5.000 casos al azar. |
+| Un cuerpo dañado o inventado nunca tumba la verificación: `isValid` solo responde verdadero o falso, y `verify` solo lanza `InvalidEventException` | `PropiedadesTest` prueba 20.000 cuerpos: texto al azar, eventos válidos con cambios al azar y JSON anidado hasta 5.000 niveles. |
+| La cobertura se mide en cada módulo | `core` y `spring-boot-starter` tienen cada uno su informe de JaCoCo. |
+| Funciona en Java 17 y 21 | CI compila y corre todas las pruebas en ambas versiones en cada cambio. |
+| La cobertura no baja | JaCoCo mide líneas y ramas cubiertas; el build falla si quedan por debajo del piso fijado en `pom.xml`. La cifra de cada ejecución aparece en el resumen del job de CI. |
+| Los casos conocidos dan el resultado esperado | 31 pruebas de ejemplo con valores escritos a mano. |
+
+No cubren: CI no llama a la API real de Wompi; las consultas de transacciones se prueban contra un servidor local que imita la API.
+
 ## Seguridad
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/wompi-java/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/wompi-java)
@@ -153,3 +169,5 @@ Para reportar un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 ## English
 
 Unofficial, dependency-free Java 17+ tools for Wompi Colombia: signed Web Checkout links (integrity signature, with optional expiration), webhook event verification (SHA-256 checksum) and transaction lookup with the JDK HTTP client. Not affiliated with Wompi. Full documentation in English: [README.en.md](README.en.md).
+
+What is tested: property-based tests over thousands of random inputs (fixed seed, so any failure can be replayed), plus example tests; CI on Java 17 and 21; a JaCoCo line and branch coverage floor that fails the build if coverage drops. Details in the Spanish table above.
